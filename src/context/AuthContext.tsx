@@ -9,6 +9,7 @@ interface AuthContextType {
 
     login: (credentials: LoginCredentials) => Promise<void>;
     logout: () => Promise<void>;
+    refreshUser: () => Promise<void>;
 }
 
 interface AuthProviderProps {
@@ -50,12 +51,18 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         setUser(null);
     };
 
+    const refreshUser = async (): Promise<void> => {
+        const response = await authService.getMe();
+        setUser(response.data);
+    };
+
     console.log("AuthContext:", {
         user,
         isAuthenticated: user !== null,
         loading,
         login,
-        logout
+        logout,
+        refreshUser
     });
 
     return (
@@ -65,7 +72,8 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
                 isAuthenticated: user !== null, //Indica si hay un usuario autenticado.
                 loading, //	Indica si estamos comprobando la sesión.
                 login, //Permite iniciar sesión.
-                logout //Permite cerrar sesión.
+                logout, //Permite cerrar sesión.
+                refreshUser //refresca el usuario del context (para despues de una modificacion del de la bbdd)
             }}
         >
             {children}
