@@ -1,12 +1,13 @@
-import styles from "./App.module.css";
+import { Routes, Route, Navigate } from "react-router";
 import Login from "./pages/Login/Login";
 
 function App() {
 
   return (
-    <>
-      <Login />
-    </>
+   <Routes>
+    <Route path="/login" element={<Login/>}/>
+    <Route path="*" element={<Navigate to="/login" replace />} />
+   </Routes>
   )
 }
 

@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { login } from "../../services/authService";
 import styles from "./Login.module.css";
+import { useAuth } from "../../hooks/useAuth";
 
 function Login() {
+    const context = useAuth();
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
@@ -15,11 +16,10 @@ function Login() {
         setError("");
 
         try {
-            const response = await login({
+            await context.login({
                 email,
                 password
             });
-            console.log(response);
 
         } catch (e) {
             if (e instanceof Error) {

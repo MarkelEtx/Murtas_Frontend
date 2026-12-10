@@ -24,6 +24,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
     useEffect(() => {
         const checkSession = async () => {
+            console.log("Comprobando sesión...");
             try {
                 const response = await authService.getMe();
                 setUser(response.data);
@@ -48,6 +49,14 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
 
         setUser(null);
     };
+
+    console.log("AuthContext:", {
+        user,
+        isAuthenticated: user !== null,
+        loading,
+        login,
+        logout
+    });
 
     return (
         <AuthContext.Provider
