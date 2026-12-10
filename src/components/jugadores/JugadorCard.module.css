@@ -1,0 +1,168 @@
+.tarjeta {
+    --marino: #102144;
+    --azul: #2a5cab;
+    --azul-claro: #3f78c9;
+    --oro: #f2b92c;
+    --oro-claro: #ffe08a;
+
+    background-color: #fff;
+    border: 1px solid #e2e5ec;
+    border-radius: 16px;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    box-shadow: 0 1px 3px rgba(16, 33, 68, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(16, 33, 68, 0.16);
+}
+
+.cabecera {
+    position: relative;
+    height: 180px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    /* Franjas diagonales, como una camiseta de rugby */
+    background:
+        linear-gradient(115deg,
+            transparent 62%,
+            rgba(255, 255, 255, 0.10) 62% 70%,
+            transparent 70% 74%,
+            rgba(255, 255, 255, 0.10) 74% 78%,
+            transparent 78%),
+        linear-gradient(145deg, var(--azul-claro), var(--azul) 45%, var(--marino));
+}
+
+.dorsal {
+    color: #fff;
+    font-size: 76px;
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -2px;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.informacion {
+    padding: 18px 20px 16px;
+}
+
+.nombre {
+    margin: 0;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--marino);
+}
+
+.posicion {
+    margin: 6px 0 16px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #667085;
+}
+
+.pie {
+    display: flex;
+    border-top: 1px solid #eaecf0;
+    padding-top: 12px;
+}
+
+.estado {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.estado::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.activo {
+    background-color: #e7f8ee;
+    color: #146c3a;
+}
+
+.inactivo {
+    background-color: #fdecec;
+    color: #a32020;
+}
+
+.pendiente {
+    background-color: #f0f2f5;
+    color: #526077;
+}
+
+/* ---------- Capitán ---------- */
+
+.esCapitan {
+    border-color: var(--oro);
+    box-shadow: 0 0 0 1px var(--oro), 0 4px 16px rgba(242, 185, 44, 0.28);
+}
+
+.esCapitan:hover {
+    box-shadow: 0 0 0 1px var(--oro), 0 16px 32px rgba(242, 185, 44, 0.40);
+}
+
+/* Banda dorada bajo la cabecera */
+.esCapitan .cabecera {
+    border-bottom: 5px solid var(--oro);
+}
+
+.esCapitan .dorsal {
+    color: var(--oro-claro);
+}
+
+/* Insignia con la "C" de capitán */
+.capitan {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 12px 4px 4px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--oro-claro), var(--oro));
+    color: #4a3200;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+}
+
+.letraC {
+    display: grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background-color: var(--marino);
+    color: var(--oro-claro);
+    font-size: 13px;
+    letter-spacing: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tarjeta {
+        transition: none;
+    }
+
+    .tarjeta:hover {
+        transform: none;
+    }
+}

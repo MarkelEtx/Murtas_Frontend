@@ -6,6 +6,7 @@ import PublicRoute from "../components/routes/PublicRoute";
 import PrivateLayout from "../layouts/PrivateLayout/PrivateLayout";
 import SeleccionJugador from "../pages/SeleccionJugador/SeleccionJugador";
 import SeleccionJugadorRoute from "../components/routes/SeleccionJugadorRoute";
+import Jugadores from "../pages/Jugadores/Jugadores";
 
 const router = createBrowserRouter([
     // RUTAS PÚBLICAS
@@ -41,10 +42,10 @@ const router = createBrowserRouter([
                         path: "/dashboard",
                         element: <Dashboard />
                     },
-                    // {
-                    //     path: "/jugadores",
-                    //     element: <Jugadores />
-                    // },
+                    {
+                        path: "/jugadores",
+                        element: <Jugadores />
+                    },
                     // {
                     //     path: "/multas",
                     //     element: <Multas />
