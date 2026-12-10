@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react"
 import type { Jugador } from "../../types/jugador"
 import { asociarJugador, getJugadoresDisponibles } from "../../services/jugadorService";
+import { useAuth } from "../../hooks/useAuth";
+import { useNavigate } from "react-router";
 
 function SeleccionJugador() {
+    const { refreshUser, logout } = useAuth();
+    const navigate = useNavigate();
     const [jugadores, setJugadores] = useState<Jugador[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
@@ -32,10 +36,22 @@ function SeleccionJugador() {
             setError("");
 
             await asociarJugador(jugadorSeleccionado);
+            await refreshUser();
+            navigate("/dashboard");
+
         } catch {
             setError("No se pudo asociar el jugador");
         } finally {
             setAsociando(false);
+        }
+    }
+
+    async function handleLogout() {
+        try {
+            await logout();
+            navigate("/login");
+        } catch {
+            setError("No se pudo cerrar la sesión");
         }
     }
 
@@ -74,10 +90,17 @@ function SeleccionJugador() {
 
             <button
                 type="button"
-                disabled={jugadorSeleccionado === null}
+                disabled={jugadorSeleccionado === null || asociando}
                 onClick={handleSeleccionar}
             >
                 Confirmar selección
+            </button>
+
+            <button
+                type="button"
+                onClick={handleLogout}
+            >
+                Cerrar sesión
             </button>
         </div>
     )
