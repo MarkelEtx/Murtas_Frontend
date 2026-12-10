@@ -3,9 +3,10 @@ import Login from "../pages/Login/Login";
 import Dashboard from "../pages/Dashboard/Dashboard";
 import PrivateRoute from "../components/routes/PrivateRoute";
 import PublicRoute from "../components/routes/PublicRoute";
+import PrivateLayout from "../layouts/PrivateLayout/PrivateLayout";
 
 const router = createBrowserRouter([
-   // RUTAS PÚBLICAS
+    // RUTAS PÚBLICAS
     {
         element: <PublicRoute />,
         children: [
@@ -21,9 +22,22 @@ const router = createBrowserRouter([
         element: <PrivateRoute />,
         children: [
             {
-                path: "/dashboard",
-                element: <Dashboard />
-            },
+                element: <PrivateLayout />,
+                children: [
+                    {
+                        path: "/dashboard",
+                        element: <Dashboard />
+                    },
+                    // {
+                    //     path: "/jugadores",
+                    //     element: <Jugadores />
+                    // },
+                    // {
+                    //     path: "/multas",
+                    //     element: <Multas />
+                    // }
+                ]
+            }
         ]
     },
 
