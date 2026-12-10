@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import { NavLink } from "react-router";
 import {
@@ -9,11 +9,12 @@ import {
     Shield,
     Users,
     RugbyBall,
+    SquareArrowLeftExit,
     type LucideIcon,
 } from "lucide-react";
 import styles from "./Sidebar.module.css";
 
-const STORAGE_KEY = "rugbyapp:sidebar-collapsed";
+// const STORAGE_KEY = "rugbyapp:sidebar-collapsed";
 
 type NavItem = {
     to: string;
@@ -31,17 +32,18 @@ const NAV_ITEMS: NavItem[] = [
 
 function Sidebar() {
 
-    const {logout} = useAuth();
+    const { logout } = useAuth();
 
-    const [collapsed, setCollapsed] = useState(
-        () => localStorage.getItem(STORAGE_KEY) === "true"
-    );
+    // const [collapsed, setCollapsed] = useState(
+    //     () => localStorage.getItem(STORAGE_KEY) === "true"
+    // );
 
-    useEffect(() => {
-        localStorage.setItem(STORAGE_KEY, String(collapsed));
-    }, [collapsed]);
+    // useEffect(() => {
+    //     localStorage.setItem(STORAGE_KEY, String(collapsed));
+    // }, [collapsed]);
 
-    const toggleLabel = collapsed ? "Expandir menú" : "Contraer menú";
+    // const toggleLabel = collapsed ? "Expandir menú" : "Contraer menú";
+    const [collapsed, setCollapsed] = useState(false);
 
     return (
         <aside className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""}`}>
@@ -54,9 +56,7 @@ function Sidebar() {
                 type="button"
                 className={styles.toggle}
                 onClick={() => setCollapsed((prev) => !prev)}
-                aria-label={toggleLabel}
                 aria-expanded={!collapsed}
-                title={toggleLabel}
             >
                 <ChevronLeft className={styles.icon} aria-hidden="true" />
             </button>
@@ -81,8 +81,11 @@ function Sidebar() {
                 className={`${styles.link} ${styles.logout}`}
                 title={collapsed ? "Cerrar sesión" : undefined}
                 onClick={logout}
-                >
-                <span className={styles.label}>Cerrar sesión</span>
+            >
+                <SquareArrowLeftExit />
+                {!collapsed && (
+                    <span className={styles.label}>Cerrar sesión</span>
+                )}
             </button>
         </aside>
     );
