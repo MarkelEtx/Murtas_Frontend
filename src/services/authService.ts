@@ -35,10 +35,11 @@ export const login = async (
 };
 
 
-export const getMe = async (): Promise<MeResponse> => {
+export const getMe = async (signal?: AbortSignal): Promise<MeResponse> => {
     const response = await fetch(`${API_URL}/auth/me`, {
         method: "GET",
         credentials: "include",
+        signal
     });
 
     const data: MeResponse = await response.json();

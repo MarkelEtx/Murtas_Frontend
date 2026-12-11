@@ -14,18 +14,27 @@ function SeleccionJugador() {
     const [jugadorSeleccionado, setJugadorSeleccionado] = useState<number | null>(null);
 
     useEffect(() => {
+        const controller = new AbortController();
         async function cargarJugadores() {
             try {
-                const data = await getJugadoresDisponibles();
+                const data = await getJugadoresDisponibles(controller.signal);
                 setJugadores(data);
-            } catch {
+            } catch (e) {
+                if (e instanceof Error && e.name === "AbortError") {
+                    return;
+                }
                 setError("No se pudieron cargar los jugadores");
             } finally {
-                setLoading(false);
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
             }
         }
 
         cargarJugadores();
+        return () => {
+            controller.abort();
+        };
     }, []);
 
     async function handleSeleccionar() {

@@ -1,10 +1,11 @@
 import type { Jugador } from "../types/jugador";
 const API_URL = import.meta.env.VITE_API_URL;
 // OBTENER JUGADORES DISPONIBLES
-export const getJugadoresDisponibles = async () => {
+export const getJugadoresDisponibles = async (signal?: AbortSignal) => {
     const response = await fetch(`${API_URL}/jugadores/disponibles`, {
         method: "GET",
         credentials: "include",
+        signal
     });
 
     if (!response.ok) {
@@ -36,10 +37,11 @@ export const asociarJugador = async (idJugador: number): Promise<void> => {
 
 
 // LISTAR JUGADORES
-export const getJugadores = async (): Promise<Jugador[]> => {
+export const getJugadores = async (signal?: AbortSignal): Promise<Jugador[]> => {
     const response = await fetch(`${API_URL}/jugadores`, {
         method: "GET",
         credentials: "include",
+        signal
     });
 
     if (!response.ok) {

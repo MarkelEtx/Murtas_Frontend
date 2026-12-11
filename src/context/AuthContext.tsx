@@ -24,19 +24,28 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
+        const controller = new AbortController();
         const checkSession = async () => {
             console.log("Comprobando sesión...");
             try {
-                const response = await authService.getMe();
+                const response = await authService.getMe(controller.signal);
                 setUser(response.data);
-            } catch {
+            } catch (e) {
+                if (e instanceof Error && e.name === "AbortError") {
+                    return;
+                }
                 setUser(null);
             } finally {
-                setLoading(false);
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
             }
         };
 
         checkSession();
+        return () => {
+            controller.abort();
+        };
     }, []);
 
     const login = async (credentials: LoginCredentials): Promise<void> => {
