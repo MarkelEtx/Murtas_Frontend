@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import type { TipoMulta } from "../../types/tipoMulta";
-import { getTiposMultas } from "../../services/tipoMultaService";
+import { getTiposMultas, cambiarEstadoTipoMulta } from "../../services/tipoMultaService";
 import styles from "./TiposMultas.module.css";
 import TipoMultaCard from "../../components/tiposMultas/TipoMultaCard";
 import BarraFiltros from "../../components/comunes/barraFiltros/BarraFiltros";
@@ -11,6 +11,7 @@ function TiposMultas() {
     const [tiposMultas, setTiposMultas] = useState<TipoMulta[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [cambiandoEstado, setCambiandoEstado] = useState<number | null>(null);//para evitar mas pulsaciones de la necesarias
 
     const [busqueda, setBusqueda] = useState("");
     const [filtroEstado, setFiltroEstado] = useState<FiltroEstado>("activos");
@@ -54,6 +55,32 @@ function TiposMultas() {
         return () => controller.abort();
     }, []);
 
+    //ACTUALIZAR ESTADO
+    const handleCambiarEstado = async (id: number) => {
+        if (cambiandoEstado !== null) return;
+
+        try {
+            setCambiandoEstado(id);
+
+            const tipoMultaActualizado = await cambiarEstadoTipoMulta(id);
+
+            // ACTUALIZAR ÚNICAMENTE EL TIPO DE MULTA MODIFICADO
+            setTiposMultas((tiposActuales) =>
+                tiposActuales.map((tipoMulta) =>
+                    tipoMulta.id === id
+                        ? tipoMultaActualizado
+                        : tipoMulta
+                )
+            );
+
+        } catch (error) {
+            console.error("Error al cambiar el estado:", error);
+            setError("No se pudo cambiar el estado del tipo de multa");
+        } finally {
+            setCambiandoEstado(null);
+        }
+    };
+
     if (loading) return <p>Cargando tipos de multas...</p>;
 
     if (error) return <p>{error}</p>;
@@ -80,6 +107,8 @@ function TiposMultas() {
                         <TipoMultaCard
                             key={tipoMulta.id}
                             tipoMulta={tipoMulta}
+                            onCambiarEstado={handleCambiarEstado}
+                            cambiandoEstado={cambiandoEstado === tipoMulta.id}
                         />
                     ))}
                 </div>

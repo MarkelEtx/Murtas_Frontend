@@ -83,3 +83,44 @@
     color: #004fb9;
     font-size: 24px;
 }
+
+.botonEstado {
+    align-self: flex-end;
+    min-width: 110px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+}
+
+.botonDesactivar {
+    background-color: #fee2e2;
+    color: #dc2626;
+}
+
+.botonDesactivar:hover:not(:disabled) {
+    background-color: #fecaca;
+}
+
+.botonActivar {
+    background-color: #dcfce7;
+    color: #16a34a;
+}
+
+.botonActivar:hover:not(:disabled) {
+    background-color: #bbf7d0;
+}
+
+.botonEstado:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.botonEstado:focus-visible {
+    outline: 2px solid #004fb9;
+    outline-offset: 3px;
+}

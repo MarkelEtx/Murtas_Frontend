@@ -20,3 +20,21 @@ export const getTiposMultas = async (
 
     return result.data;
 };
+
+// PATCH: Cambiar estado de un tipo de multa
+export const cambiarEstadoTipoMulta = async (
+    id: number
+): Promise<TipoMulta> => {
+    const response = await fetch(`${API_URL}/tiposMultas/${id}/estado`, {
+        method: "PATCH",
+        credentials: "include"
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.mensaje || "Error al cambiar el estado del tipo de multa");
+    }
+
+    return result.data;
+};

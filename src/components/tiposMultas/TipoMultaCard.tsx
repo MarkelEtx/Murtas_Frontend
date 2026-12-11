@@ -3,9 +3,11 @@ import styles from "./TipoMultaCard.module.css";
 
 interface TipoMultaCardProps {
     tipoMulta: TipoMulta;
+    onCambiarEstado: (id: number) => void;
+    cambiandoEstado: boolean;
 }
 
-function TipoMultaCard({ tipoMulta }: TipoMultaCardProps) {
+function TipoMultaCard({ tipoMulta, onCambiarEstado, cambiandoEstado }: TipoMultaCardProps) {
     return (
         <article className={styles.card}>
             <div className={styles.contenido}>
@@ -13,9 +15,8 @@ function TipoMultaCard({ tipoMulta }: TipoMultaCardProps) {
                     <h3>{tipoMulta.nombre}</h3>
 
                     <span
-                        className={`${styles.estado} ${
-                            tipoMulta.activa ? styles.activo : styles.inactivo
-                        }`}
+                        className={`${styles.estado} ${tipoMulta.activa ? styles.activo : styles.inactivo
+                            }`}
                     >
                         {tipoMulta.activa ? "Activa" : "Inactiva"}
                     </span>
@@ -31,7 +32,19 @@ function TipoMultaCard({ tipoMulta }: TipoMultaCardProps) {
                         {Number(tipoMulta.importeBase).toFixed(2)} €
                     </strong>
                 </div>
+            <button
+                type="button"
+                className=
+                {
+                    `${styles.botonEstado} ${tipoMulta.activa ? styles.botonDesactivar : styles.botonActivar}`
+                }
+                onClick={() => onCambiarEstado(tipoMulta.id)}
+                disabled={cambiandoEstado}>
+                {cambiandoEstado ? "Actualizando..." :
+                    tipoMulta.activa ? "Desactivar" : "Activar"}
+            </button>
             </div>
+
         </article>
     );
 }
