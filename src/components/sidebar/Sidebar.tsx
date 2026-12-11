@@ -11,6 +11,7 @@ import {
     RugbyBall,
     SquareArrowLeftExit,
     type LucideIcon,
+    HandCoins,
 } from "lucide-react";
 import styles from "./Sidebar.module.css";
 
@@ -25,6 +26,7 @@ type NavItem = {
 const NAV_ITEMS: NavItem[] = [
     { to: "/dashboard", label: "Dashboard", icon: House },
     { to: "/jugadores", label: "Jugadores", icon: Users },
+    { to: "/tipos-multas", label: "Tipo de Multa", icon: HandCoins },
     { to: "/multas", label: "Multas", icon: Euro },
     { to: "/equipos", label: "Equipos", icon: Shield },
     { to: "/estadisticas", label: "Estadísticas", icon: ChartColumn },
