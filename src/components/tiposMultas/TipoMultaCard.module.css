@@ -1,0 +1,85 @@
+.card {
+    display: flex;
+    background-color: #fff;
+    border: 1px solid #e3e9f6;
+    border-radius: 12px;
+    overflow: hidden;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(12, 34, 65, 0.10);
+}
+
+.contenido {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 20px;
+}
+
+.cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.cabecera h3 {
+    margin: 0;
+    color: #0c2241;
+    font-size: 17px;
+    line-height: 1.4;
+}
+
+.estado {
+    flex-shrink: 0;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.activo {
+    background-color: #dcfce7;
+    color: #15803d;
+}
+
+.inactivo {
+    background-color: #f1f3f7;
+    color: #5b6783;
+}
+
+.descripcion {
+    min-height: 42px;
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.importe {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #e3e9f6;
+}
+
+.importe span {
+    color: #64748b;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+.importe strong {
+    color: #004fb9;
+    font-size: 24px;
+}

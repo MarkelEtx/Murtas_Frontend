@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { TipoMulta } from "../../types/tipoMulta";
 import { getTiposMultas } from "../../services/tipoMultaService";
 import styles from "./TiposMultas.module.css";
+import TipoMultaCard from "../../components/tiposMultas/TipoMultaCard";
 
 function TiposMultas() {
     const [tiposMultas, setTiposMultas] = useState<TipoMulta[]>([]);
@@ -43,14 +44,18 @@ function TiposMultas() {
                 <p>No hay tipos de multas registrados.</p>
             ) : (
                 <div>
-                    {tiposMultas.map((tipo) => (
-                        <div key={tipo.id}>
-                            <h3>{tipo.nombre}</h3>
-                            <p>{tipo.descripcion}</p>
-                            <p>{Number(tipo.importeBase).toFixed(2)} €</p>
-                            <p>{tipo.activa ? "Activa" : "Inactiva"}</p>
+                    {tiposMultas.length === 0 ? (
+                        <p>No hay tipos de multas registrados.</p>
+                    ) : (
+                        <div className={styles.listaTiposMultas}>
+                            {tiposMultas.map((tipoMulta) => (
+                                <TipoMultaCard
+                                    key={tipoMulta.id}
+                                    tipoMulta={tipoMulta}
+                                />
+                            ))}
                         </div>
-                    ))}
+                    )}
                 </div>
             )}
         </div>
