@@ -8,6 +8,7 @@ import SeleccionJugador from "../pages/SeleccionJugador/SeleccionJugador";
 import SeleccionJugadorRoute from "../components/routes/SeleccionJugadorRoute";
 import Jugadores from "../pages/Jugadores/Jugadores";
 import TiposMultas from "../pages/TiposMultas/TiposMultas";
+import HistorialPage from "../pages/Historial/Historial";
 
 const router = createBrowserRouter([
     // RUTAS PÚBLICAS
@@ -39,18 +40,10 @@ const router = createBrowserRouter([
             {
                 element: <PrivateLayout />,
                 children: [
-                    {
-                        path: "/dashboard",
-                        element: <Dashboard />
-                    },
-                    {
-                        path: "/jugadores",
-                        element: <Jugadores />
-                    },
-                    {
-                        path: "/tipos-multas",
-                        element: <TiposMultas />
-                    }
+                    { path: "/dashboard", element: <Dashboard /> },
+                    { path: "/jugadores", element: <Jugadores /> },
+                    { path: "/tipos-multas", element: <TiposMultas /> },
+                    { path: "/historial", element: <HistorialPage /> }
                     // {
                     //     path: "/multas",
                     //     element: <Multas />

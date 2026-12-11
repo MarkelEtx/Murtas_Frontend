@@ -10,8 +10,9 @@ import {
     Users,
     RugbyBall,
     SquareArrowLeftExit,
-    type LucideIcon,
     HandCoins,
+    RotateCcwClock,
+    type LucideIcon,
 } from "lucide-react";
 import styles from "./Sidebar.module.css";
 
@@ -30,6 +31,7 @@ const NAV_ITEMS: NavItem[] = [
     { to: "/multas", label: "Multas", icon: Euro },
     { to: "/equipos", label: "Equipos", icon: Shield },
     { to: "/estadisticas", label: "Estadísticas", icon: ChartColumn },
+    { to: "/historial", label: "Historial", icon: RotateCcwClock },
 ];
 
 function Sidebar() {
