@@ -34,18 +34,27 @@ function Jugadores() {
     });
 
     useEffect(() => {
+        const controller = new AbortController();
         const cargarJugadores = async () => {
             try {
-                const data = await getJugadores();
+                const data = await getJugadores(controller.signal);
                 setJugadores(data);
-            } catch {
+            } catch (e) {
+                if (e instanceof Error && e.name === "AbortError") {
+                    return;
+                }
                 setError("No se pudieron cargar los jugadores");
             } finally {
-                setLoading(false);
+                if (!controller.signal.aborted) {
+                    setLoading(false);
+                }
             }
         };
 
         cargarJugadores();
+        return () => {
+            controller.abort();
+        };
     }, []);
 
     if (loading) {
@@ -65,8 +74,8 @@ function Jugadores() {
                 filtroSeleccionado={filtroEstado}
                 onFiltroChange={(valor) => setFiltroEstado(valor as FiltroEstado)}
                 opciones={[
-                    { valor: "activos", etiqueta: "Activos", cantidad: totalActivos,color: "#16a34a" },
-                    { valor: "inactivos", etiqueta: "Inactivos", cantidad: totalInactivos,color: "#dc2626" },
+                    { valor: "activos", etiqueta: "Activos", cantidad: totalActivos, color: "#16a34a" },
+                    { valor: "inactivos", etiqueta: "Inactivos", cantidad: totalInactivos, color: "#dc2626" },
                     { valor: "todos", etiqueta: "Todos", cantidad: totalJugadores, color: "#004fb9" }
                 ]}
             />
