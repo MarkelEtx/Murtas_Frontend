@@ -4,6 +4,7 @@ import { getTiposMultas, cambiarEstadoTipoMulta } from "../../services/tipoMulta
 import styles from "./TiposMultas.module.css";
 import TipoMultaCard from "../../components/tiposMultas/TipoMultaCard";
 import BarraFiltros from "../../components/comunes/barraFiltros/BarraFiltros";
+import Modal from "../../components/comunes/modal/Modal";
 
 type FiltroEstado = "activos" | "todos" | "inactivos";
 
@@ -12,7 +13,7 @@ function TiposMultas() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
     const [cambiandoEstado, setCambiandoEstado] = useState<number | null>(null);//para evitar mas pulsaciones de la necesarias
-
+    const [modalAbierto, setModalAbierto] = useState(false);
     const [busqueda, setBusqueda] = useState("");
     const [filtroEstado, setFiltroEstado] = useState<FiltroEstado>("activos");
     const totalActivos = tiposMultas.filter(tipoMulta => tipoMulta.activa === true).length;
@@ -99,6 +100,17 @@ function TiposMultas() {
                     { valor: "todos", etiqueta: "Todos", cantidad: totalTipoMultas, color: "#004fb9" }
                 ]}
             />
+            <button onClick={() => setModalAbierto(true)}>
+                Crear tipo de multa
+            </button>
+            <Modal
+                abierto={modalAbierto}
+                onCerrar={() => setModalAbierto(false)}
+                titulo="Crear tipo de multa"
+            >
+                {/* el contenido es la prop children*/}
+                <span>Hola, soy un span</span>
+            </Modal>
             {tiposMultasFiltrados.length === 0 ? (
                 <p>No se encontraron tipos de multas.</p>
             ) : (
