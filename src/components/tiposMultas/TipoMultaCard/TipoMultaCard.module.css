@@ -84,6 +84,13 @@
     font-size: 24px;
 }
 
+.botones{
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    justify-content: flex-end;
+}
+
 .botonEstado {
     align-self: flex-end;
     min-width: 110px;
@@ -123,4 +130,20 @@
 .botonEstado:focus-visible {
     outline: 2px solid #004fb9;
     outline-offset: 3px;
+}
+
+.botonEditar {
+    padding: 8px 14px;
+    border: 1px solid #162450;
+    border-radius: 7px;
+    background-color: #162450;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.botonEditar:hover {
+    background-color: #ffffff;
+    color: #162450;
 }

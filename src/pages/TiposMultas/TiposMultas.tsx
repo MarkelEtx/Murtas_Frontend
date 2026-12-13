@@ -8,7 +8,6 @@ import Modal from "../../components/comunes/modal/Modal";
 import FormularioTipoMulta from "../../components/tiposMultas/FormularioTipoMulta/FormularioTipoMulta";
 
 
-
 type FiltroEstado = "activos" | "todos" | "inactivos";
 
 function TiposMultas() {
@@ -18,6 +17,7 @@ function TiposMultas() {
     const [cambiandoEstado, setCambiandoEstado] = useState<number | null>(null);//para evitar mas pulsaciones de la necesarias
     const [modalAbierto, setModalAbierto] = useState(false);
     const [busqueda, setBusqueda] = useState("");
+    const [tipoMultaEditar, setTipoMultaEditar] = useState<TipoMulta | null>(null);
     const [filtroEstado, setFiltroEstado] = useState<FiltroEstado>("activos");
     const totalActivos = tiposMultas.filter(tipoMulta => tipoMulta.activa === true).length;
     const totalInactivos = tiposMultas.filter(tipoMulta => tipoMulta.activa === false).length;
@@ -90,6 +90,29 @@ function TiposMultas() {
         setTiposMultas((prev) => [...prev, nuevoTipoMulta]);
     };
 
+    // ABRIR FORMULARIO PARA EDITAR
+    const handleEditar = (tipoMulta: TipoMulta) => {
+        setTipoMultaEditar(tipoMulta);
+        setModalAbierto(true);
+    };
+
+    // CERRAR MODAL Y LIMPIAR EL TIPO SELECCIONADO
+    const handleCerrarModal = () => {
+        setModalAbierto(false);
+        setTipoMultaEditar(null);
+    };
+
+    // ACTUALIZAR LISTA AL EDITAR UN TIPO DE MULTA
+    const handleTipoMultaEditado = (tipoMultaActualizado: TipoMulta) => {
+        setTiposMultas((tiposActuales) =>
+            tiposActuales.map((tipoMulta) =>
+                tipoMulta.id === tipoMultaActualizado.id
+                    ? tipoMultaActualizado
+                    : tipoMulta
+            )
+        );
+    };
+
     if (loading) return <p>Cargando tipos de multas...</p>;
 
     if (error) return <p>{error}</p>;
@@ -108,19 +131,25 @@ function TiposMultas() {
                     { valor: "todos", etiqueta: "Todos", cantidad: totalTipoMultas, color: "#004fb9" }
                 ]}
             />
-            <button onClick={() => setModalAbierto(true)}>
+            <button onClick={() => {
+                setTipoMultaEditar(null);
+                setModalAbierto(true);
+            }}>
                 Crear tipo de multa
             </button>
             <Modal
                 abierto={modalAbierto}
-                onCerrar={() => setModalAbierto(false)}
-                titulo="Crear tipo de multa">
+                onCerrar={handleCerrarModal}
+                titulo={tipoMultaEditar ? "Editar tipo de multa" : "Crear tipo de multa"}
+            >
 
                 {/* el contenido es la prop children*/}
                 {modalAbierto &&
                     <FormularioTipoMulta
-                        onCancelar={() => setModalAbierto(false)}
-                        onCreado={handleTipoMultaCreado} />
+                        tipoMulta={tipoMultaEditar ?? undefined}
+                        onCancelar={handleCerrarModal}
+                        onCreado={handleTipoMultaCreado}
+                        onEditado={handleTipoMultaEditado} />
                 }
 
             </Modal>
@@ -134,6 +163,7 @@ function TiposMultas() {
                             tipoMulta={tipoMulta}
                             onCambiarEstado={handleCambiarEstado}
                             cambiandoEstado={cambiandoEstado === tipoMulta.id}
+                            onEditar={handleEditar}
                         />
                     ))}
                 </div>

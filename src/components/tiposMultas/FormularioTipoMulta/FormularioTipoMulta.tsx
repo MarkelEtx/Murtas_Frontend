@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { crearTipoMulta } from "../../../services/tipoMultaService";
+import { crearTipoMulta, actualizarTipoMulta } from "../../../services/tipoMultaService";
 import type { TipoMulta } from "../../../types/tipoMulta";
 import styles from "./FormularioTipoMulta.module.css";
 
 interface FormularioTipoMultaProps {
+    tipoMulta?: TipoMulta;
     onCancelar: () => void;
-    onCreado: (tipoMulta: TipoMulta) => void;
+    onCreado?: (tipoMulta: TipoMulta) => void;
+    onEditado?: (tipoMulta: TipoMulta) => void;
 }
 
 interface ErroresFormulario {
@@ -13,14 +15,14 @@ interface ErroresFormulario {
     importeBase?: string;
 }
 
-function FormularioTipoMulta({ onCancelar, onCreado }: FormularioTipoMultaProps) {
+function FormularioTipoMulta({ tipoMulta, onCancelar, onCreado, onEditado }: FormularioTipoMultaProps) {
 
-    const [nombre, setNombre] = useState("");
-    const [descripcion, setDescripcion] = useState("");
-    const [importeBase, setImporteBase] = useState("");
+    const [nombre, setNombre] = useState(tipoMulta?.nombre ?? "");
+    const [descripcion, setDescripcion] = useState(tipoMulta?.descripcion ?? "");
+    const [importeBase, setImporteBase] = useState(tipoMulta ? String(tipoMulta.importeBase) : "");
 
     const [errores, setErrores] = useState<ErroresFormulario>({});
-    const [creando, setCreando] = useState(false);
+    const [guardando, setGuardando] = useState(false);
     const [errorGeneral, setErrorGeneral] = useState("");
 
 
@@ -46,30 +48,41 @@ function FormularioTipoMulta({ onCancelar, onCreado }: FormularioTipoMultaProps)
         setErrores(nuevosErrores);
 
         // Si hay errores, no continuamos
-        if (Object.keys(nuevosErrores).length > 0) {
-            return;
-        }
+        if (Object.keys(nuevosErrores).length > 0) return;
 
         try {
-            setCreando(true);
+            setGuardando(true);
             setErrorGeneral("");
 
-           const nuevoTipoMulta = await crearTipoMulta({
+            const datos = {
                 nombre: nombre.trim(),
                 descripcion: descripcion.trim(),
                 importeBase: Number(importeBase)
-            });
-            onCreado(nuevoTipoMulta);
+            };
+
+            if (tipoMulta) {
+                //modificar Tipo Multa
+                const tipoMultaActualizado = await actualizarTipoMulta(
+                    tipoMulta.id,
+                    datos
+                );
+                if (onEditado) { onEditado(tipoMultaActualizado); }
+
+            } else {
+                // CREAR TIPO DE MULTA
+                const nuevoTipoMulta = await crearTipoMulta(datos);
+                if (onCreado) { onCreado(nuevoTipoMulta); }
+            }
             onCancelar();
 
         } catch (error) {
             setErrorGeneral(
                 error instanceof Error
                     ? error.message
-                    : "Error al crear el tipo de multa"
+                    : "Error al guardar el tipo de multa"
             );
         } finally {
-            setCreando(false);
+            setGuardando(false);
         }
     };
 
@@ -142,12 +155,12 @@ function FormularioTipoMulta({ onCancelar, onCreado }: FormularioTipoMultaProps)
 
             <div className={styles.botones}>
                 <button type="button" className={styles.botonCancelar}
-                    onClick={onCancelar} disabled={creando}>
+                    onClick={onCancelar} disabled={guardando}>
                     Cancelar
                 </button>
 
-                <button type="submit" className={styles.botonCrear} disabled={creando}>
-                    {creando ? "Creando..." : "Crear tipo de multa"}
+                <button type="submit" className={styles.botonCrear} disabled={guardando}>
+                    {guardando ? "Guardando..." : tipoMulta ? "Guardar cambios" : "Crear tipo de multa"}
                 </button>
             </div>
 

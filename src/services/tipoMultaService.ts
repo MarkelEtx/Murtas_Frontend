@@ -65,3 +65,32 @@ export const crearTipoMulta = async (datos: {
 
     return result.data;
 };
+
+
+export const actualizarTipoMulta = async (
+    id: number,
+    datos: {
+        nombre: string;
+        descripcion: string;
+        importeBase: number;
+    }
+): Promise<TipoMulta> => {
+    const response = await fetch(`${API_URL}/tiposMultas/${id}`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify(datos)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(
+            result.mensaje || "Error al modificar el tipo de multa"
+        );
+    }
+
+    return result.data;
+};

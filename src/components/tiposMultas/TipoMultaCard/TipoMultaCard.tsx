@@ -5,9 +5,10 @@ interface TipoMultaCardProps {
     tipoMulta: TipoMulta;
     onCambiarEstado: (id: number) => void;
     cambiandoEstado: boolean;
+    onEditar: (TipoMulta: TipoMulta) => void
 }
 
-function TipoMultaCard({ tipoMulta, onCambiarEstado, cambiandoEstado }: TipoMultaCardProps) {
+function TipoMultaCard({ tipoMulta, onCambiarEstado, cambiandoEstado, onEditar }: TipoMultaCardProps) {
     return (
         <article className={styles.card}>
             <div className={styles.contenido}>
@@ -25,24 +26,30 @@ function TipoMultaCard({ tipoMulta, onCambiarEstado, cambiandoEstado }: TipoMult
                 <p className={styles.descripcion}>
                     {tipoMulta.descripcion || "Sin descripción"}
                 </p>
-
                 <div className={styles.importe}>
                     <span>Importe base</span>
                     <strong>
                         {Number(tipoMulta.importeBase).toFixed(2)} €
                     </strong>
                 </div>
-            <button
-                type="button"
-                className=
-                {
-                    `${styles.botonEstado} ${tipoMulta.activa ? styles.botonDesactivar : styles.botonActivar}`
-                }
-                onClick={() => onCambiarEstado(tipoMulta.id)}
-                disabled={cambiandoEstado}>
-                {cambiandoEstado ? "Actualizando..." :
-                    tipoMulta.activa ? "Desactivar" : "Activar"}
-            </button>
+                <div className={styles.botones}>
+                    <button
+                        type="button"
+                        className=
+                        {
+                            `${styles.botonEstado} ${tipoMulta.activa ? styles.botonDesactivar : styles.botonActivar}`
+                        }
+                        onClick={() => onCambiarEstado(tipoMulta.id)}
+                        disabled={cambiandoEstado}>
+                        {cambiandoEstado ? "Actualizando..." :
+                            tipoMulta.activa ? "Desactivar" : "Activar"}
+                    </button>
+                    <button type="button" className={styles.botonEditar}
+                        onClick={() => onEditar(tipoMulta)}
+                    >
+                        Editar
+                    </button>
+                </div>
             </div>
 
         </article>
