@@ -6,7 +6,6 @@ import {
     ChevronLeft,
     Euro,
     House,
-    Shield,
     Users,
     RugbyBall,
     SquareArrowLeftExit,
@@ -22,21 +21,21 @@ type NavItem = {
     to: string;
     label: string;
     icon: LucideIcon;
+    soloCapitan?: boolean;
 };
 
 const NAV_ITEMS: NavItem[] = [
-    { to: "/dashboard", label: "Dashboard", icon: House },
+    { to: "/dashboard", label: "Dashboard", icon: House, soloCapitan: true },
     { to: "/jugadores", label: "Jugadores", icon: Users },
-    { to: "/tipos-multas", label: "Tipo de Multa", icon: HandCoins },
+    { to: "/tipos-multas", label: "Tipo de Multa", icon: HandCoins, soloCapitan: true },
     { to: "/multas", label: "Multas", icon: Euro },
-    { to: "/equipos", label: "Equipos", icon: Shield },
-    { to: "/estadisticas", label: "Estadísticas", icon: ChartColumn },
-    { to: "/historial", label: "Historial", icon: RotateCcwClock },
+    { to: "/estadisticas", label: "Estadísticas", icon: ChartColumn, soloCapitan: true },
+    { to: "/historial", label: "Historial", icon: RotateCcwClock, soloCapitan: true },
 ];
 
 function Sidebar() {
 
-    const { logout } = useAuth();
+    const { logout, user } = useAuth();
 
     // const [collapsed, setCollapsed] = useState(
     //     () => localStorage.getItem(STORAGE_KEY) === "true"
@@ -47,6 +46,7 @@ function Sidebar() {
     // }, [collapsed]);
 
     // const toggleLabel = collapsed ? "Expandir menú" : "Contraer menú";
+    const esCapitan = user?.jugador?.capitan === true;
     const [collapsed, setCollapsed] = useState(false);
 
     return (
@@ -66,19 +66,29 @@ function Sidebar() {
             </button>
 
             <nav className={styles.nav} aria-label="Navegación principal">
-                {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-                    <NavLink
-                        key={to}
-                        to={to}
-                        title={collapsed ? label : undefined}
-                        className={({ isActive }) =>
-                            `${styles.link} ${isActive ? styles.active : ""}`
+                {NAV_ITEMS
+                    .filter((item) => {
+                        //comprueba que si la ventana es de solocapitan , mira el ususario y si es capi la muestra pero sino no
+                        if (item.soloCapitan === true) {
+                            if (esCapitan === false) {
+                                return false;
+                            }
                         }
-                    >
-                        <Icon className={styles.icon} strokeWidth={1.8} aria-hidden="true" />
-                        <span className={styles.label}>{label}</span>
-                    </NavLink>
-                ))}
+                        return true;
+                    })
+                    .map(({ to, label, icon: Icon }) => (
+                        <NavLink
+                            key={to}
+                            to={to}
+                            title={collapsed ? label : undefined}
+                            className={({ isActive }) =>
+                                `${styles.link} ${isActive ? styles.active : ""}`
+                            }
+                        >
+                            <Icon className={styles.icon} strokeWidth={1.8} aria-hidden="true" />
+                            <span className={styles.label}>{label}</span>
+                        </NavLink>
+                    ))}
             </nav>
             <button
                 type="button"
