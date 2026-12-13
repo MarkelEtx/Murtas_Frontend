@@ -21,7 +21,7 @@ function AdminRoute() {
 
     // COMPROBAR SI ES CAPITÁN
     if (!user.jugador.capitan) {
-        return <Navigate to="/dashboard" replace />;
+        return <Navigate to="/mis-multas" replace />;
     }
 
     return <Outlet />;

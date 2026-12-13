@@ -11,6 +11,7 @@ import {
     SquareArrowLeftExit,
     HandCoins,
     RotateCcwClock,
+    ReceiptText,
     type LucideIcon,
 } from "lucide-react";
 import styles from "./Sidebar.module.css";
@@ -28,7 +29,8 @@ const NAV_ITEMS: NavItem[] = [
     { to: "/dashboard", label: "Dashboard", icon: House, soloCapitan: true },
     { to: "/jugadores", label: "Jugadores", icon: Users },
     { to: "/tipos-multas", label: "Tipo de Multa", icon: HandCoins, soloCapitan: true },
-    { to: "/multas", label: "Multas", icon: Euro },
+    { to: "/multas", label: "Multas", icon: Euro, soloCapitan: true },
+    { to: "/mis-multas", label: "Mis multas", icon: ReceiptText },
     { to: "/estadisticas", label: "Estadísticas", icon: ChartColumn, soloCapitan: true },
     { to: "/historial", label: "Historial", icon: RotateCcwClock, soloCapitan: true },
 ];
