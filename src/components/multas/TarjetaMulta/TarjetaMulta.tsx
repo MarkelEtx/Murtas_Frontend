@@ -3,9 +3,11 @@ import styles from "./TarjetaMulta.module.css";
 
 interface TarjetaMultaProps {
     multa: Multa;
+    onPagar?: (idMulta: number) => void;
+    pagando?: boolean;
 }
 
-function TarjetaMulta({ multa }: TarjetaMultaProps) {
+function TarjetaMulta({ multa, onPagar, pagando = false }: TarjetaMultaProps) {
 
     return (
         <article className={styles.tarjeta}>
@@ -51,6 +53,16 @@ function TarjetaMulta({ multa }: TarjetaMultaProps) {
                     </span>
                 </div>
 
+            {!multa.pagada && multa.activa && onPagar && (
+                <button
+                    type="button"
+                    className={styles.botonPagar}
+                    onClick={() => onPagar(multa.id)}
+                    disabled={pagando}
+                >
+                    {pagando ? "Procesando..." : "Pagar"}
+                </button>
+            )}
             </div>
 
         </article>

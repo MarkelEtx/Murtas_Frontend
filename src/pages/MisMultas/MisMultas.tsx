@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from "react";
 import type { Multa, ResumenMisMultas } from "../../types/multa";
-import { getMisMultas } from "../../services/multaService";
+import { getMisMultas, pagarMulta } from "../../services/multaService";
 import TarjetaMulta from "../../components/multas/TarjetaMulta/TarjetaMulta";
 import styles from "./MisMultas.module.css";
 import {
@@ -18,6 +18,9 @@ function MisMultas() {
 
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const [pagando, setPagando] = useState<number | null>(null);
+    const [errorPago, setErrorPago] = useState("");
 
     useEffect(() => {
 
@@ -57,6 +60,51 @@ function MisMultas() {
 
     }, []);
 
+    // PAGAR MULTA
+    const handlePagar = async (idMulta: number) => {
+        try {
+            setPagando(idMulta);
+            setErrorPago("");
+
+            await pagarMulta(idMulta);
+
+            // ACTUALIZAR EL ESTADO DE LA MULTA
+            setMultas((multasActuales) =>
+                multasActuales.map((multa) =>
+                    multa.id === idMulta
+                        ? { ...multa, pagada: true }
+                        : multa
+                )
+            );
+
+            // ACTUALIZAR EL RESUMEN
+            setResumen((resumenActual) => {
+                if (!resumenActual) return resumenActual;
+
+                const multaPagada = multas.find((multa) => multa.id === idMulta);
+
+                if (!multaPagada) return resumenActual;
+
+                const importe = Number(multaPagada.importe);
+
+                return {
+                    ...resumenActual,
+                    multasPendientes: resumenActual.multasPendientes - 1,
+                    multasPagadas: resumenActual.multasPagadas + 1,
+                    deudaPendiente: Number((resumenActual.deudaPendiente - importe).toFixed(2)),
+                    totalPagado: Number((resumenActual.totalPagado + importe).toFixed(2))
+                };
+            });
+
+        } catch (error) {
+            setErrorPago(
+                error instanceof Error ? error.message : "Error al registrar el pago"
+            );
+        } finally {
+            setPagando(null);
+        }
+    };
+    
     if (loading) {
         return <p>Cargando tus multas...</p>;
     }
@@ -121,7 +169,9 @@ function MisMultas() {
             )}
             <section className={styles.seccionMultas}>
                 <h2>Multas pendientes</h2>
-
+                {errorPago && (
+                    <p className={styles.error}>{errorPago}</p>
+                )}
                 <div className={styles.listaMultas}>
                     {multas
                         .filter((multa) => multa.activa && !multa.pagada)
@@ -129,6 +179,8 @@ function MisMultas() {
                             <TarjetaMulta
                                 key={multa.id}
                                 multa={multa}
+                                onPagar={handlePagar}
+                                pagando = {pagando === multa.id}
                             />
                         ))}
                 </div>

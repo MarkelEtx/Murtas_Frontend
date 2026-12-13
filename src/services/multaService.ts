@@ -20,3 +20,17 @@ export const getMisMultas = async (
 
     return result.data;
 };
+
+// PAGAR MULTA
+export const pagarMulta = async (id: number): Promise<void> => {
+    const response = await fetch(`${API_URL}/multas/${id}/pagar`, {
+        method: "PATCH",
+        credentials: "include"
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.mensaje || "Error al registrar el pago");
+    }
+};
