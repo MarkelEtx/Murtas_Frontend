@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import JugadorCard from "../../components/jugadores/JugadorCard";
+import JugadorCard from "../../components/jugadores/JugadorCard/JugadorCard";
 import styles from "./Jugadores.module.css";
 import { getJugadores } from "../../services/jugadorService";
 import type { Jugador } from "../../types/jugador";

@@ -6,6 +6,8 @@ interface JugadorCardProps {
     posicion: string;
     capitan: boolean;
     activo: boolean | null;
+    seleccionado?: boolean;
+    onClick?: () => void;
 }
 
 function JugadorCard({
@@ -13,7 +15,9 @@ function JugadorCard({
     dorsal,
     posicion,
     capitan,
-    activo
+    activo,
+    seleccionado = false,
+    onClick
 }: JugadorCardProps) {
 
     const estado =
@@ -24,7 +28,8 @@ function JugadorCard({
                 : { texto: "Inactivo", clase: styles.inactivo };
 
     return (
-        <article className={`${styles.tarjeta} ${capitan ? styles.esCapitan : ""}`}>
+        <article className={`${styles.tarjeta} ${capitan ? styles.esCapitan : ""} ${seleccionado ? styles.seleccionada : ""}`}
+            onClick={onClick}>
 
             <div className={styles.cabecera}>
                 <span className={styles.dorsal}>{dorsal}</span>

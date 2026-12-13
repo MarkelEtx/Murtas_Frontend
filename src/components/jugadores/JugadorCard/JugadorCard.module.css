@@ -157,6 +157,11 @@
     letter-spacing: 0;
 }
 
+.seleccionada {
+    outline: 3px solid #2a9d65;
+    outline-offset: 3px;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .tarjeta {
         transition: none;
