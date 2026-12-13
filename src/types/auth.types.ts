@@ -3,6 +3,7 @@ export interface Jugador {
     nombre: string;
     dorsal: number;
     posicion: number;
+    capitan: boolean;
 }
 
 export interface User {

@@ -3,6 +3,7 @@ import Login from "../pages/Login/Login";
 import Dashboard from "../pages/Dashboard/Dashboard";
 import PrivateRoute from "../components/routes/PrivateRoute";
 import PublicRoute from "../components/routes/PublicRoute";
+import AdminRoute from "../components/routes/AdminRoute";
 import PrivateLayout from "../layouts/PrivateLayout/PrivateLayout";
 import SeleccionJugador from "../pages/SeleccionJugador/SeleccionJugador";
 import SeleccionJugadorRoute from "../components/routes/SeleccionJugadorRoute";
@@ -40,10 +41,14 @@ const router = createBrowserRouter([
             {
                 element: <PrivateLayout />,
                 children: [
-                    { path: "/dashboard", element: <Dashboard /> },
                     { path: "/jugadores", element: <Jugadores /> },
-                    { path: "/tipos-multas", element: <TiposMultas /> },
-                    { path: "/historial", element: <HistorialPage /> }
+                    {element:<AdminRoute/>,
+                        children:[
+                            { path: "/dashboard", element: <Dashboard /> },
+                            { path: "/tipos-multas", element: <TiposMultas /> },
+                            { path: "/historial", element: <HistorialPage /> }
+                        ]
+                    }
                     // {
                     //     path: "/multas",
                     //     element: <Multas />
