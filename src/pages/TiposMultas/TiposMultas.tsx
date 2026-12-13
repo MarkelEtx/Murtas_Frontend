@@ -2,9 +2,12 @@ import { useEffect, useState } from "react";
 import type { TipoMulta } from "../../types/tipoMulta";
 import { getTiposMultas, cambiarEstadoTipoMulta } from "../../services/tipoMultaService";
 import styles from "./TiposMultas.module.css";
-import TipoMultaCard from "../../components/tiposMultas/TipoMultaCard";
+import TipoMultaCard from "../../components/tiposMultas/TipoMultaCard/TipoMultaCard";
 import BarraFiltros from "../../components/comunes/barraFiltros/BarraFiltros";
 import Modal from "../../components/comunes/modal/Modal";
+import FormularioTipoMulta from "../../components/tiposMultas/FormularioTipoMulta/FormularioTipoMulta";
+
+
 
 type FiltroEstado = "activos" | "todos" | "inactivos";
 
@@ -82,6 +85,11 @@ function TiposMultas() {
         }
     };
 
+    // ACTUALIZAR LISTA AL CREAR UN TIPO DE MULTA
+    const handleTipoMultaCreado = (nuevoTipoMulta: TipoMulta) => {
+        setTiposMultas((prev) => [...prev, nuevoTipoMulta]);
+    };
+
     if (loading) return <p>Cargando tipos de multas...</p>;
 
     if (error) return <p>{error}</p>;
@@ -106,10 +114,15 @@ function TiposMultas() {
             <Modal
                 abierto={modalAbierto}
                 onCerrar={() => setModalAbierto(false)}
-                titulo="Crear tipo de multa"
-            >
+                titulo="Crear tipo de multa">
+
                 {/* el contenido es la prop children*/}
-                <span>Hola, soy un span</span>
+                {modalAbierto &&
+                    <FormularioTipoMulta
+                        onCancelar={() => setModalAbierto(false)}
+                        onCreado={handleTipoMultaCreado} />
+                }
+
             </Modal>
             {tiposMultasFiltrados.length === 0 ? (
                 <p>No se encontraron tipos de multas.</p>

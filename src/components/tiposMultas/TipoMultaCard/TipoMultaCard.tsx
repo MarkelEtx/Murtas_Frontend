@@ -1,4 +1,4 @@
-import type { TipoMulta } from "../../types/tipoMulta";
+import type { TipoMulta } from "../../../types/tipoMulta";
 import styles from "./TipoMultaCard.module.css";
 
 interface TipoMultaCardProps {

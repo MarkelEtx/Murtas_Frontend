@@ -17,6 +17,7 @@
 
 /* VENTANA PRINCIPAL */
 .modal {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     /* Ancho adaptable: máximo 500px, respetando los márgenes en móvil */
     width: min(700px, calc(100% - 32px));
     /*se queda con le valor mas pequeño*/

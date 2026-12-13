@@ -1,0 +1,137 @@
+
+/* FORMULARIO */
+.formulario {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    width: 100%;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* CAMPOS */
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.campo label {
+    color: #0c2241;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.campo label span {
+    color: #dc2626;
+}
+
+/* INPUTS Y TEXTAREA */
+.campo input,
+.campo textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1f2937;
+    font-family: inherit;
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.5;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+/* .campo textarea {
+    font-size: 0.8rem;
+} */
+
+.campo input:focus,
+.campo textarea:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.campo textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: #9ca3af;
+}
+
+/* ERRORES */
+.campo input.inputError {
+    border-color: #dc2626;
+}
+
+.campo input.inputError:focus {
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+}
+
+.error {
+    margin: 0;
+    color: #dc2626;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* BOTONES */
+.botones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 16px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.botones button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.botonCancelar {
+    background-color: #f3f4f6;
+    color: #374151;
+}
+
+.botonCancelar:hover {
+    background-color: #e5e7eb;
+}
+
+.botonCrear {
+    background-color: #15234F;
+    color: #ffffff;
+}
+
+.botonCrear:hover {
+    background-color: #17365f;
+}
+
+.botones button:active {
+    transform: scale(0.98);
+}
+
+/* ACCESIBILIDAD: FOCO CON TECLADO */
+.botones button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+    .botones {
+        flex-direction: column-reverse;
+    }
+
+    .botones button {
+        width: 100%;
+    }
+}
