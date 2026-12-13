@@ -1,0 +1,101 @@
+/* Animación de apertura del modal */
+.modal[open] {
+    animation: aparecer 0.2s ease-out;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.95) translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+/* VENTANA PRINCIPAL */
+.modal {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    /* Ancho adaptable: máximo 500px, respetando los márgenes en móvil */
+    width: min(700px, calc(100% - 32px));
+    /*se queda con le valor mas pequeño*/
+    max-height: 85vh;
+
+    padding: 0;
+    border: none;
+    border-radius: 14px;
+    background: #ffffff;
+    color: #1f2937;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+
+    /* Centra el dialog horizontal y verticalmente */
+    margin: auto;
+}
+
+/* FONDO OSCURO DETRÁS DEL MODAL */
+.modal::backdrop {
+    background: rgba(15, 23, 42, 0.6);
+
+    /* Desenfoca ligeramente el contenido de la página */
+    backdrop-filter: blur(3px);
+}
+
+/* CONTENIDO */
+.contenido {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    gap: 20px;
+}
+
+/* CABECERA */
+.cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.cabecera h2 {
+    margin: 0;
+    color: #0c2241;
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+/* BOTÓN DE CERRAR */
+.botonCerrar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: #6b7280;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+
+    &:hover {
+        background: #f3f4f6;
+        color: #111827;
+    }
+}
+
+
+/* ADAPTACIÓN A MÓVILES */
+@media (max-width: 480px) {
+    .contenido {
+        padding: 18px;
+    }
+
+    .modal {
+        max-height: 90vh;
+    }
+}
