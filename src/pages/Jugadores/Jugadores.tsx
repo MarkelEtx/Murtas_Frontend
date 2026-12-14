@@ -89,6 +89,7 @@ function Jugadores() {
                         posicion={POSICIONES_RUGBY[jugador.posicion] ?? 'Sin Posición'}
                         capitan={jugador.capitan}
                         activo={jugador.activo}
+                        apodo={jugador.apodo}
                     />
                 ))}
             </div>

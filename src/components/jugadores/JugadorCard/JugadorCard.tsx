@@ -2,6 +2,7 @@ import styles from "./JugadorCard.module.css";
 
 interface JugadorCardProps {
     nombre: string;
+    apodo: string | null;
     dorsal: number;
     posicion: string;
     capitan: boolean;
@@ -12,6 +13,7 @@ interface JugadorCardProps {
 
 function JugadorCard({
     nombre,
+    apodo,
     dorsal,
     posicion,
     capitan,
@@ -19,6 +21,14 @@ function JugadorCard({
     seleccionado = false,
     onClick
 }: JugadorCardProps) {
+    const partesNombre = nombre.trim().split(" ");
+    const nombrePrincipal = partesNombre.length >= 3
+        ? partesNombre.slice(0, 2).join(" ")
+        : partesNombre[0];
+
+    const apellido = partesNombre.length >= 3
+        ? partesNombre.slice(2).join(" ")
+        : partesNombre.slice(1).join(" ");
 
     const estado =
         activo === null
@@ -43,7 +53,7 @@ function JugadorCard({
             </div>
 
             <div className={styles.informacion}>
-                <h3 className={styles.nombre}>{nombre}</h3>
+                <h3 className={styles.nombre}>{nombrePrincipal} {apodo && `"${apodo}"`} {apellido}</h3>
                 <p className={styles.posicion}>{posicion}</p>
 
                 <div className={styles.pie}>
