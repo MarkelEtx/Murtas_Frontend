@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useAuth } from "../../hooks/useAuth";
 import { NavLink } from "react-router";
 import {
-    ChartColumn,
     ChevronLeft,
     Euro,
     House,
@@ -31,7 +30,6 @@ const NAV_ITEMS: NavItem[] = [
     { to: "/tipos-multas", label: "Tipo de Multa", icon: HandCoins, soloCapitan: true },
     { to: "/multas", label: "Multas", icon: Euro, soloCapitan: true },
     { to: "/mis-multas", label: "Mis multas", icon: ReceiptText },
-    { to: "/estadisticas", label: "Estadísticas", icon: ChartColumn, soloCapitan: true },
     { to: "/historial", label: "Historial", icon: RotateCcwClock, soloCapitan: true },
 ];
 
@@ -55,7 +53,7 @@ function Sidebar() {
         <aside className={`${styles.sidebar} ${collapsed ? styles.collapsed : ""}`}>
             <div className={styles.header}>
                 <span className={styles.logo} aria-hidden="true"><RugbyBall /></span>
-                <span className={styles.title}>RugbyApp</span>
+                <span className={styles.title}>Murtas App</span>
             </div>
 
             <button
