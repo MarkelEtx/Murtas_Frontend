@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import JugadorCard from "../../components/jugadores/JugadorCard";
+import JugadorCard from "../../components/jugadores/JugadorCard/JugadorCard";
 import styles from "./Jugadores.module.css";
 import { getJugadores } from "../../services/jugadorService";
 import type { Jugador } from "../../types/jugador";
@@ -89,6 +89,7 @@ function Jugadores() {
                         posicion={POSICIONES_RUGBY[jugador.posicion] ?? 'Sin Posición'}
                         capitan={jugador.capitan}
                         activo={jugador.activo}
+                        apodo={jugador.apodo}
                     />
                 ))}
             </div>

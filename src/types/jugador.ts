@@ -7,4 +7,5 @@ export interface Jugador {
     dorsal: number;
     fechaAlta: string | null;
     activo: boolean | null;
+    apodo: string | null;
 }

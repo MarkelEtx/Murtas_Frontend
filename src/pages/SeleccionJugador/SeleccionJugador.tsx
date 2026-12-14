@@ -1,8 +1,11 @@
 import { useEffect, useState } from "react"
 import type { Jugador } from "../../types/jugador"
+import JugadorCard from "../../components/jugadores/JugadorCard/JugadorCard";
 import { asociarJugador, getJugadoresDisponibles } from "../../services/jugadorService";
 import { useAuth } from "../../hooks/useAuth";
 import { useNavigate } from "react-router";
+import { POSICIONES_RUGBY } from "../../constants/posicionesRugby";
+import styles from "./SeleccionJugador.module.css";
 
 function SeleccionJugador() {
     const { refreshUser, logout } = useAuth();
@@ -69,49 +72,59 @@ function SeleccionJugador() {
     }
 
     return (
-        <div>
-            <h1>¿Quién eres?</h1>
-            <p>Selecciona tu jugador para continuar.</p>
+        <main className={styles.contenedor}>
+            <section className={styles.contenido}>
+                <header className={styles.cabecera}>
+                    <h1>¿Quién eres?</h1>
+                    <p>Selecciona tu jugador para continuar.</p>
+                </header>
+                {error && (
+                    <p className={styles.error}>{error}</p>
+                )}
 
-            {error && <p>{error}</p>}
+                {jugadores.length === 0 ? (
+                    <p className={styles.sinJugadores}>
+                        No hay jugadores disponibles para asociar.
+                    </p>
+                ) : (
+                    <>
+                        <div className={styles.gridJugadores}>
+                            {jugadores.map((jugador) => (
+
+                                <JugadorCard
+                                    key={jugador.id}
+                                    nombre={jugador.nombre}
+                                    dorsal={jugador.dorsal}
+                                    posicion={POSICIONES_RUGBY[jugador.posicion] ?? 'Sin Posición'}
+                                    capitan={jugador.capitan}
+                                    activo={jugador.activo}
+                                    seleccionado={jugadorSeleccionado === jugador.id}
+                                    onClick={() => setJugadorSeleccionado(jugador.id)}
+                                />
+                            ))}
+                        </div>
+                        <button
+                            type="button"
+                            className={styles.botonConfirmar}
+                            disabled={jugadorSeleccionado === null || asociando}
+                            onClick={handleSeleccionar}
+                        >
+                            Confirmar selección
+                        </button>
+                    </>
+                )}
 
 
-            {jugadores.length === 0 ? (
-                <p>No hay jugadores disponibles para asociar.</p>
-            ) : (
-                jugadores.map((jugador) => (
-                    <button
-                        key={jugador.id}
-                        type="button"
-                        disabled={asociando}
-                        onClick={() => setJugadorSeleccionado(jugador.id)}
-                        style={{
-                            backgroundColor:
-                                jugadorSeleccionado === jugador.id
-                                    ? "#d1e7dd"
-                                    : "white"
-                        }}
-                    >
-                        {jugador.nombre} - #{jugador.dorsal} ({jugador.posicion})
-                    </button>
-                ))
-            )}
-
-            <button
-                type="button"
-                disabled={jugadorSeleccionado === null || asociando}
-                onClick={handleSeleccionar}
-            >
-                Confirmar selección
-            </button>
-
-            <button
-                type="button"
-                onClick={handleLogout}
-            >
-                Cerrar sesión
-            </button>
-        </div>
+                <button
+                    type="button"
+                    className={styles.botonCerrarSesion}
+                    onClick={handleLogout}
+                    disabled={asociando}
+                >
+                    Cerrar sesión
+                </button>
+            </section>
+        </main>
     )
 
 }

@@ -2,19 +2,33 @@ import styles from "./JugadorCard.module.css";
 
 interface JugadorCardProps {
     nombre: string;
+    apodo: string | null;
     dorsal: number;
     posicion: string;
     capitan: boolean;
     activo: boolean | null;
+    seleccionado?: boolean;
+    onClick?: () => void;
 }
 
 function JugadorCard({
     nombre,
+    apodo,
     dorsal,
     posicion,
     capitan,
-    activo
+    activo,
+    seleccionado = false,
+    onClick
 }: JugadorCardProps) {
+    const partesNombre = nombre.trim().split(" ");
+    const nombrePrincipal = partesNombre.length >= 3
+        ? partesNombre.slice(0, 2).join(" ")
+        : partesNombre[0];
+
+    const apellido = partesNombre.length >= 3
+        ? partesNombre.slice(2).join(" ")
+        : partesNombre.slice(1).join(" ");
 
     const estado =
         activo === null
@@ -24,7 +38,8 @@ function JugadorCard({
                 : { texto: "Inactivo", clase: styles.inactivo };
 
     return (
-        <article className={`${styles.tarjeta} ${capitan ? styles.esCapitan : ""}`}>
+        <article className={`${styles.tarjeta} ${capitan ? styles.esCapitan : ""} ${seleccionado ? styles.seleccionada : ""}`}
+            onClick={onClick}>
 
             <div className={styles.cabecera}>
                 <span className={styles.dorsal}>{dorsal}</span>
@@ -38,7 +53,7 @@ function JugadorCard({
             </div>
 
             <div className={styles.informacion}>
-                <h3 className={styles.nombre}>{nombre}</h3>
+                <h3 className={styles.nombre}>{nombrePrincipal} {apodo && `"${apodo}"`} {apellido}</h3>
                 <p className={styles.posicion}>{posicion}</p>
 
                 <div className={styles.pie}>

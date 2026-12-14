@@ -1,0 +1,122 @@
+.tarjeta {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 17px 20px;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 13px;
+    transition: box-shadow 0.2s ease;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.tarjeta:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.informacion {
+    display: grid;
+    grid-template-columns: minmax(150px, 2fr) repeat(4, minmax(90px, 1fr)) 90px;
+    align-items: center;
+    width: 100%;
+    gap: 18px;
+}
+
+.nombre {
+    font-size: 14px;
+    font-weight: 650;
+    color: #202b38;
+}
+
+.fecha,
+.temporada {
+    font-size: 13px;
+    color: #777;
+    white-space: nowrap;
+}
+
+.importe {
+    font-size: 16px;
+    color: #202b38;
+    white-space: nowrap;
+}
+
+.pagada,
+.pendiente {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.pagada {
+    background: #eaf8f0;
+    color: #16834d;
+}
+
+.pendiente {
+    background: #fff1ef;
+    color: #b9382c;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+}
+
+.campo small {
+    font-size: 11px;
+    font-weight: 600;
+    color: #9ca3af;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.botonPagar {
+    justify-self: start;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 8px;
+    background: #162450;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+    justify-self: center;
+    align-self: center;
+
+}
+
+.botonPagar:hover {
+    background: #243a81;
+}
+
+@media (max-width: 900px) {
+    .informacion {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 18px;
+    }
+}
+
+@media (max-width: 550px) {
+    .informacion {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px 12px;
+    }
+
+    .campo {
+        min-width: 0;
+    }
+
+    .nombre,
+    .fecha,
+    .temporada,
+    .importe {
+        overflow-wrap: anywhere;
+    }
+}
