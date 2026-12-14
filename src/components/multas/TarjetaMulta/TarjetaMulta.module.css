@@ -1,6 +1,7 @@
 .tarjeta {
     display: flex;
-    align-items: center;
+    flex-direction: column;
+    align-items: stretch;
     width: 100%;
     padding: 17px 20px;
     background: white;
@@ -8,6 +9,7 @@
     border-radius: 13px;
     transition: box-shadow 0.2s ease;
     font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    cursor: default;
 }
 
 .tarjeta:hover {
@@ -16,7 +18,7 @@
 
 .informacion {
     display: grid;
-    grid-template-columns: minmax(150px, 2fr) repeat(4, minmax(90px, 1fr)) 90px;
+    grid-template-columns: minmax(150px, 2fr) repeat(4, minmax(90px, 1fr)) 90px 32px;
     align-items: center;
     width: 100%;
     gap: 18px;
@@ -94,6 +96,32 @@
 
 .botonPagar:hover {
     background: #243a81;
+}
+
+.iconoInfo {
+    width: 20px;
+    height: 20px;
+    color: #426b9e;
+    justify-self: center;
+}
+
+.espacioInfo {
+    width: 32px;
+}
+
+.conObservaciones {
+    cursor: pointer;
+}
+
+.observaciones {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 14px 0 4px;
+    margin-top: 14px;
+    border-top: 1px solid #e8ecf2;
+    color: #68758a;
+    font-size: 13px;
+    line-height: 1.5;
 }
 
 @media (max-width: 900px) {
