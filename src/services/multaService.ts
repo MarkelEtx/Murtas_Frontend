@@ -67,3 +67,31 @@ export const getMultasFiltradas = async (
 
     return result.data;
 };
+
+// CREAR MULTA
+export const crearMulta = async (datos: {
+    idJugador: number;
+    idTipoMulta: number;
+    idTemporada: number;
+    fechaMulta: string;
+    importe: number;
+    observacion: string;
+}): Promise<Multa> => {
+
+    const response = await fetch(`${API_URL}/multas`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify(datos)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.mensaje || "Error al crear la multa");
+    }
+
+    return result.data;
+};

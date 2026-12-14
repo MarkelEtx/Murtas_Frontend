@@ -7,6 +7,8 @@ import { getJugadores } from "../../services/jugadorService";
 import { getTemporadas } from "../../services/temporadaService";
 import styles from "./Multas.module.css";
 import TarjetaMulta from "../../components/multas/TarjetaMulta/TarjetaMulta";
+import Modal from "../../components/comunes/modal/Modal";
+import FormularioMulta from "../../components/multas/FormularioMulta/FormularioMulta";
 
 function Multas() {
     const [multas, setMultas] = useState<Multa[]>([]);
@@ -19,6 +21,8 @@ function Multas() {
     const [loadingFiltros, setLoadingFiltros] = useState(true);
     const [loadingMultas, setLoadingMultas] = useState(true);
     const [error, setError] = useState("");
+
+    const [modalAbierto, setModalAbierto] = useState(false);
 
     useEffect(() => {
 
@@ -144,6 +148,14 @@ function Multas() {
                     </select>
                 </div>
 
+                <button
+                    type="button"
+                    className={styles.botonMultar}
+                    onClick={() => setModalAbierto(true)}
+                >
+                    + MULTAR
+                </button>
+
             </section>
 
             {(loadingFiltros || loadingMultas) && <p>Cargando...</p>}
@@ -163,8 +175,20 @@ function Multas() {
                     mostrarJugador={true}
                 />
             ))}
-
+            {modalAbierto && (<Modal
+                abierto={modalAbierto}
+                onCerrar={() => setModalAbierto(false)}
+                titulo="Registrar nueva multa"
+            >
+                <FormularioMulta
+                    jugadores={jugadores}
+                    temporadas={temporadas}
+                    onCancelar={() => setModalAbierto(false)}
+                />
+            </Modal>
+            )}
         </main>
+
     )
 }
 
