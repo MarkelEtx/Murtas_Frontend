@@ -1,0 +1,392 @@
+.container {
+    width: 100%;
+    padding: 1rem;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: #172b4d;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.header {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 30px;
+    font-weight: 800;
+    color: #102144;
+}
+
+.header p {
+    margin: 0;
+    color: #7a869a;
+    font-size: 15px;
+}
+
+/* RESUMEN ECONÓMICO */
+.resumen {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #ffffff;
+    padding: 1rem;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    box-shadow: 0 3px 12px rgba(16, 33, 68, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(16, 33, 68, 0.08);
+}
+
+.card span {
+    color: #748198;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.card strong {
+    color: #102144;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+/* TARJETAS CON COLOR */
+.card:nth-child(1) {
+    background: #fff5f3;
+    border-color: #f5ded9;
+}
+
+.card:nth-child(2) {
+    background: #effaf4;
+    border-color: #d7eee0;
+}
+
+.card:nth-child(3) {
+    background: #f1f5fc;
+    border-color: #dce5f4;
+}
+
+.card:nth-child(4) {
+    background: #fff9eb;
+    border-color: #f3e8c9;
+}
+.card:nth-child(1) strong {
+    color: #c65b50;
+}
+
+.card:nth-child(2) strong {
+    color: #258653;
+}
+
+.card:nth-child(3) strong {
+    color: #315d9b;
+}
+
+.card:nth-child(4) strong {
+    color: #bd8a25;
+}
+/* RANKING */
+.ranking {
+    background: #ffffff;
+    border: 1px solid #e8edf4;
+    border-radius: 14px;
+    padding: 1rem;
+    box-shadow: 0 3px 12px rgba(16, 33, 68, 0.04);
+}
+
+.ranking h2 {
+    margin: 0 0 24px;
+    color: #102144;
+    font-size: 19px;
+    font-weight: 750;
+}
+
+.ranking>p {
+    color: #748198;
+    font-size: 14px;
+}
+
+.jugador {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 0.7rem;
+    border-bottom: 1px solid #edf0f5;
+}
+
+.jugador:last-child {
+    border-bottom: none;
+}
+
+.posicion {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2fa;
+    color: #244b83;
+    border-radius: 10px;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.infoJugador {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1;
+    min-width: 0;
+}
+
+.infoJugador strong {
+    color: #243653;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.infoJugador span {
+    color: #8a94a6;
+    font-size: 13px;
+}
+
+.infoDeuda {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+}
+
+.infoDeuda strong {
+    color: #c04444;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.infoDeuda span {
+    color: #8a94a6;
+    font-size: 12px;
+}
+
+/* TABS */
+.tabs {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    padding: 5px;
+    margin-bottom: 20px;
+    background-color: #f0f3f8;
+    border-radius: 10px;
+}
+
+.tab,
+.tabActivo {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 7px;
+    background: transparent;
+    color: #748198;
+    font-size: 14px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tab:hover {
+    color: #244b83;
+    background-color: #e5eaf2;
+}
+
+.tabActivo {
+    background-color: #ffffff;
+    color: #244b83;
+    box-shadow: 0 2px 6px rgba(16, 33, 68, 0.10);
+}
+
+.contenidoTab {
+    width: 100%;
+}
+.estadisticas {
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 3px 12px rgba(16, 33, 68, 0.04);
+}
+
+.estadisticas h2 {
+    margin: 0 0 12px;
+    color: #102144;
+    font-size: 16px;
+}
+
+.resumenEstadisticas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.resumenEstadisticas > div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.resumenEstadisticas > div:last-child {
+    justify-content: flex-end;
+}
+
+.resumenEstadisticas span {
+    color: #748198;
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.resumenEstadisticas strong {
+    color: #102144;
+    font-size: 15px;
+    font-weight: 800;
+}
+
+.resumenEstadisticas small {
+    color: #8a94a6;
+    font-size: 12px;
+}
+
+.estadisticas .resumenEstadisticas:first-of-type {
+    margin-bottom: 7px;
+}
+
+.barraEstadisticas {
+    display: flex;
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    background: #edf0f5;
+    border-radius: 20px;
+    margin-bottom: 7px;
+}
+
+.barraPagadas {
+    background: #2a9d65;
+}
+
+.barraPendientes {
+    background: #e6a23c;
+}
+
+.totalEstadisticas {
+    margin: 7px 0 0;
+    color: #748198;
+    font-size: 11px;
+    text-align: right;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1100px) {
+    .resumen {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 20px 16px;
+        gap: 22px;
+    }
+
+    .header h1 {
+        font-size: 25px;
+    }
+
+    .resumen {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .card {
+        padding: 19px;
+        gap: 10px;
+    }
+
+    .card strong {
+        font-size: 25px;
+    }
+
+    .ranking {
+        padding: 19px 14px;
+    }
+
+    .ranking h2 {
+        font-size: 17px;
+    }
+
+    .jugador {
+        gap: 11px;
+        padding: 15px 4px;
+    }
+
+    .infoJugador strong {
+        font-size: 13px;
+    }
+
+    .infoDeuda strong {
+        font-size: 14px;
+    }
+
+    .tabs {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .tab,
+    .tabActivo {
+        flex: 1;
+        padding: 12px 8px;
+        font-size: 13px;
+    }
+
+    .estadisticas {
+        padding: 20px 16px;
+    }
+
+    .estadisticas h2 {
+        font-size: 17px;
+    }
+
+    .resumenEstadisticas {
+        gap: 10px;
+    }
+
+    .resumenEstadisticas > div {
+        padding: 13px 10px;
+    }
+
+    .resumenEstadisticas span {
+        font-size: 12px;
+    }
+
+    .resumenEstadisticas strong {
+        font-size: 23px;
+    }
+
+    .resumenEstadisticas small {
+        font-size: 12px;
+    }
+}

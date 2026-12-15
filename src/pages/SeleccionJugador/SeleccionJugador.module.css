@@ -1,0 +1,109 @@
+.contenedor {
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 24px;
+    background-color: #f4f6fa;
+}
+
+.contenido {
+    width: 100%;
+    /* max-width: 1100px; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.cabecera {
+    text-align: center;
+}
+
+.cabecera h1 {
+    margin: 0;
+    color: #102144;
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.cabecera p {
+    margin: 10px 0 0;
+    color: #667085;
+    font-size: 16px;
+}
+
+.gridJugadores {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 260px));
+    gap: 24px;
+    margin-top: 24px;
+    justify-content: center;
+}
+
+.botonConfirmar {
+    padding: 14px 32px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #3f78c9, #2a5cab);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(42, 92, 171, 0.25);
+    transition: all 0.2s ease;
+}
+
+.botonConfirmar:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2a5cab, #102144);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(42, 92, 171, 0.3);
+}
+
+.botonConfirmar:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.botonConfirmar:disabled {
+    background: #cbd2dc;
+    color: #778196;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.botonCerrarSesion {
+    border: none;
+    background: none;
+    color: #667085;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.error {
+    color: #b42318;
+}
+
+.sinJugadores {
+    color: #667085;
+    text-align: center;
+}
+
+@media (max-width: 600px) {
+    .contenedor {
+        padding: 30px 16px;
+        align-items: flex-start;
+    }
+
+    .cabecera h1 {
+        font-size: 26px;
+    }
+
+    .gridJugadores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+    }
+}

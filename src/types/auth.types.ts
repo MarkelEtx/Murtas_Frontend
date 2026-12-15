@@ -1,7 +1,16 @@
+export interface Jugador {
+    id: number;
+    nombre: string;
+    dorsal: number;
+    posicion: number;
+    capitan: boolean;
+}
+
 export interface User {
     id: number;
     nombre: string;
     email: string;
+    jugador: Jugador | null;
 }
 
 export interface LoginCredentials {

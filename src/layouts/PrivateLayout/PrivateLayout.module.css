@@ -1,0 +1,11 @@
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.main {
+    flex: 1;
+    min-width: 0;
+    padding: 24px;
+    background-color: #f3f4f6;
+}

@@ -1,0 +1,129 @@
+
+.formulario {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    padding: 5px 2px;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.introduccion {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    background: #f0f5fa;
+    border-left: 4px solid #426b9e;
+    border-radius: 10px;
+}
+
+.introduccion span {
+    font-size: 27px;
+}
+
+.introduccion p {
+    margin: 0;
+    color: #344054;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.introduccion strong {
+    color: #183b63;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.campo label {
+    color: #344054;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.campo input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 10px 11px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    background: white;
+    color: #344054;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.campo input:focus {
+    border-color: #426b9e;
+    box-shadow: 0 0 0 3px rgba(66, 107, 158, 0.12);
+}
+
+.error {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #fff1f0;
+    color: #c0392b;
+    font-size: 13px;
+}
+
+.botones {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding-top: 12px;
+    border-top: 1px solid #e8ecf2;
+}
+
+.botones button {
+    padding: 10px 17px;
+    border: 0;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.botones button[type="button"] {
+    background: #eef1f5;
+    color: #475467;
+}
+
+.botones button[type="submit"] {
+    background: #183b63;
+    color: white;
+}
+
+.botones button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 500px) {
+    .formulario {
+        grid-template-columns: 1fr;
+    }
+
+    .introduccion,
+    .error,
+    .botones {
+        grid-column: 1;
+    }
+
+    .botones {
+        flex-direction: column-reverse;
+    }
+
+    .botones button {
+        width: 100%;
+    }
+}
