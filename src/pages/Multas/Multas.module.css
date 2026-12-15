@@ -1,0 +1,139 @@
+.contenedor {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    padding: 28px;
+    width: 100%;
+}
+
+.cabecera {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cabecera h1 {
+    margin: 0;
+    font-size: 28px;
+    color: #202b3c;
+}
+
+.cabecera p {
+    margin: 0;
+    color: #788397;
+    font-size: 14px;
+}
+
+.filtros {
+    display: flex;
+    align-items: flex-end;
+    gap: 18px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e8ecf2;
+    border-radius: 12px;
+}
+
+.campoFiltro {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    max-width: 280px;
+}
+
+.campoFiltro label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #465267;
+}
+
+.campoFiltro select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #dce2eb;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #344054;
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.campoFiltro select:focus {
+    border-color: #426b9e;
+    box-shadow: 0 0 0 3px rgba(66, 107, 158, 0.12);
+}
+
+/* ESTADOS DE CARGA Y ERROR */
+
+.contenedor > p {
+    margin: 0;
+    padding: 18px;
+    border-radius: 10px;
+    background: #ffffff;
+    color: #68758a;
+    font-size: 14px;
+}
+
+.contenedor > p:has(+ p) {
+    color: #c65b50;
+}
+
+.botonMultar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 18px;
+    border: none;
+    border-radius: 9px;
+    background: #183b63;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 3px 8px rgba(24, 59, 99, 0.15);
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.botonMultar:hover {
+    background: #285581;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px rgba(24, 59, 99, 0.2);
+}
+
+.botonMultar:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+    .botonMultar {
+        width: 100%;
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 650px) {
+    .contenedor {
+        padding: 18px;
+        gap: 18px;
+    }
+
+    .cabecera h1 {
+        font-size: 24px;
+    }
+
+    .filtros {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 16px;
+    }
+
+    .campoFiltro {
+        max-width: none;
+    }
+}

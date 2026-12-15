@@ -52,3 +52,30 @@ export const getJugadores = async (signal?: AbortSignal): Promise<Jugador[]> => 
 
     return result.data;
 };
+
+// CREAR JUGADOR
+export const crearJugador = async (datos: {
+    nombre: string;
+    apodo?: string | null;
+    posicion: number;
+    dorsal: number;
+    fechaAlta?: string | null;
+}): Promise<Jugador> => {
+
+    const response = await fetch(`${API_URL}/jugadores`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify(datos)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.message || "Error al crear el jugador");
+    }
+
+    return result.data;
+};

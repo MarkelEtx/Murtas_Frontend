@@ -11,6 +11,7 @@ import Jugadores from "../pages/Jugadores/Jugadores";
 import TiposMultas from "../pages/TiposMultas/TiposMultas";
 import HistorialPage from "../pages/Historial/Historial";
 import MisMultas from "../pages/MisMultas/MisMultas";
+import Multas from "../pages/Multas/Multas";
 
 const router = createBrowserRouter([
     // RUTAS PÚBLICAS
@@ -48,7 +49,8 @@ const router = createBrowserRouter([
                         children:[
                             { path: "/dashboard", element: <Dashboard /> },
                             { path: "/tipos-multas", element: <TiposMultas /> },
-                            { path: "/historial", element: <HistorialPage /> }
+                            { path: "/historial", element: <HistorialPage /> },
+                            { path: "/multas", element: <Multas /> }
                         ]
                     }
                     // {

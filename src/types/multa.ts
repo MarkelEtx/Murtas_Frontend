@@ -11,7 +11,6 @@ export interface Multa {
     pagada: boolean;
     activa: boolean | null;
     observaciones: string | null;
-
     tipoMulta: TipoMulta;
     temporada: {
         id: number;
@@ -19,6 +18,12 @@ export interface Multa {
         fechaInicio: string | null;
         fechaFin: string | null;
         activa: boolean | null;
+    };
+    jugador: {
+        id: number;
+        nombre: string;
+        apodo?: string | null;
+        dorsal: number;
     };
 }
 
