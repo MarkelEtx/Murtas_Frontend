@@ -5,6 +5,9 @@ import { getJugadores } from "../../services/jugadorService";
 import type { Jugador } from "../../types/jugador";
 import { POSICIONES_RUGBY } from "../../constants/posicionesRugby";
 import BarraFiltros from "../../components/comunes/barraFiltros/BarraFiltros";
+import Modal from "../../components/comunes/modal/Modal";
+import FormularioJugador from "../../components/jugadores/FormularioJugador/FormularioJugador";
+import { useAuth } from "../../hooks/useAuth";
 
 type FiltroEstado = "activos" | "todos" | "inactivos";
 
@@ -12,6 +15,10 @@ function Jugadores() {
     const [jugadores, setJugadores] = useState<Jugador[]>([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+
+    const { user } = useAuth();
+    const esCapitan = user?.jugador?.capitan === true;
+    const [modalAbierto, setModalAbierto] = useState(false);
 
 
     const [busqueda, setBusqueda] = useState("");
@@ -79,6 +86,15 @@ function Jugadores() {
                     { valor: "todos", etiqueta: "Todos", cantidad: totalJugadores, color: "#004fb9" }
                 ]}
             />
+            {esCapitan && (
+                <button
+                    type="button"
+                    className={styles.botonCrear}
+                    onClick={() => setModalAbierto(true)}
+                >
+                    + CREAR JUGADOR
+                </button>
+            )}
 
             <div className={styles.listaJugadores}>
                 {jugadoresFiltrados.map((jugador) => (
@@ -93,6 +109,20 @@ function Jugadores() {
                     />
                 ))}
             </div>
+            {modalAbierto && (
+                <Modal
+                    abierto={modalAbierto}
+                    onCerrar={() => setModalAbierto(false)}
+                    titulo="Crear nuevo jugador"
+                >
+                    <FormularioJugador
+                        onCancelar={() => setModalAbierto(false)}
+                        onCreado={(nuevoJugador) => {
+                            setJugadores((actuales) => [...actuales, nuevoJugador]);
+                        }}
+                    />
+                </Modal>
+            )}
         </div>
     );
 }

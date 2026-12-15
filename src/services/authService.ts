@@ -61,3 +61,26 @@ export const logout = async (): Promise<void> => {
         throw new Error("No se pudo cerrar la sesión");
     }
 };
+
+// REGISTRAR PERSONA
+export const register = async (datos: {
+    nombre: string;
+    email: string;
+    password: string;
+}): Promise<void> => {
+
+    const response = await fetch(`${API_URL}/auth/register`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        credentials: "include",
+        body: JSON.stringify(datos)
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+        throw new Error(result.message || "Error al registrar la persona");
+    }
+};
