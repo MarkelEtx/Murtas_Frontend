@@ -8,6 +8,7 @@ import BarraFiltros from "../../components/comunes/barraFiltros/BarraFiltros";
 import Modal from "../../components/comunes/modal/Modal";
 import FormularioJugador from "../../components/jugadores/FormularioJugador/FormularioJugador";
 import { useAuth } from "../../hooks/useAuth";
+import FormularioPersona from "../../components/persona/FormularioPersona/FormularioPersona";
 
 type FiltroEstado = "activos" | "todos" | "inactivos";
 
@@ -19,6 +20,7 @@ function Jugadores() {
     const { user } = useAuth();
     const esCapitan = user?.jugador?.capitan === true;
     const [modalAbierto, setModalAbierto] = useState(false);
+    const [modalPersonaAbierto, setModalPersonaAbierto] = useState(false);
 
 
     const [busqueda, setBusqueda] = useState("");
@@ -86,15 +88,27 @@ function Jugadores() {
                     { valor: "todos", etiqueta: "Todos", cantidad: totalJugadores, color: "#004fb9" }
                 ]}
             />
-            {esCapitan && (
-                <button
-                    type="button"
-                    className={styles.botonCrear}
-                    onClick={() => setModalAbierto(true)}
-                >
-                    + CREAR JUGADOR
-                </button>
-            )}
+            <div className={styles.botonesCreacion}>
+                {esCapitan && (
+                    <>
+                        <button
+                            type="button"
+                            className={styles.botonCrear}
+                            onClick={() => setModalAbierto(true)}
+                        >
+                            + CREAR JUGADOR
+                        </button>
+
+                        <button
+                            type="button"
+                            className={styles.botonCrear}
+                            onClick={() => setModalPersonaAbierto(true)}
+                        >
+                            + CREAR PERSONA
+                        </button>
+                    </>
+                )}
+            </div>
 
             <div className={styles.listaJugadores}>
                 {jugadoresFiltrados.map((jugador) => (
@@ -119,6 +133,20 @@ function Jugadores() {
                         onCancelar={() => setModalAbierto(false)}
                         onCreado={(nuevoJugador) => {
                             setJugadores((actuales) => [...actuales, nuevoJugador]);
+                        }}
+                    />
+                </Modal>
+            )}
+            {modalPersonaAbierto && (
+                <Modal
+                    abierto={modalPersonaAbierto}
+                    onCerrar={() => setModalPersonaAbierto(false)}
+                    titulo="Registrar nueva persona"
+                >
+                    <FormularioPersona
+                        onCancelar={() => setModalPersonaAbierto(false)}
+                        onCreada={() => {
+                            setModalPersonaAbierto(false);
                         }}
                     />
                 </Modal>

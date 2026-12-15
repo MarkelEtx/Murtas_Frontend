@@ -131,10 +131,13 @@ function TiposMultas() {
                     { valor: "todos", etiqueta: "Todos", cantidad: totalTipoMultas, color: "#004fb9" }
                 ]}
             />
-            <button onClick={() => {
-                setTipoMultaEditar(null);
-                setModalAbierto(true);
-            }}>
+            <button
+                type="button"
+                className={styles.botonCrear}
+                onClick={() => {
+                    setTipoMultaEditar(null);
+                    setModalAbierto(true);
+                }}>
                 Crear tipo de multa
             </button>
             <Modal
