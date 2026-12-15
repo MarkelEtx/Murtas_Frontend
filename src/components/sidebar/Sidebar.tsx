@@ -55,7 +55,18 @@ function Sidebar() {
                 <span className={styles.logo} aria-hidden="true"><RugbyBall /></span>
                 <span className={styles.title}>Murtas App</span>
             </div>
-
+            <div className={styles.saludo}>
+                {!collapsed ? (
+                    <>
+                        <span>¡Hola! </span>
+                        <strong>{user?.nombre || "Usuario"}</strong>
+                    </>
+                ) : (
+                    <span title={`Hola ${user?.nombre || "Usuario"}`}>
+                        {user?.nombre?.charAt(0).toUpperCase() || "U"}
+                    </span>
+                )}
+            </div>
             <button
                 type="button"
                 className={styles.toggle}
@@ -96,7 +107,7 @@ function Sidebar() {
                 title={collapsed ? "Cerrar sesión" : undefined}
                 onClick={logout}
             >
-                <SquareArrowLeftExit />
+                <SquareArrowLeftExit className={styles.icon} />
                 {!collapsed && (
                     <span className={styles.label}>Cerrar sesión</span>
                 )}
