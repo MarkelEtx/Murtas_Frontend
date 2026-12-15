@@ -74,6 +74,7 @@ La aplicación utiliza una API REST desarrollada con Node.js, Express y Sequeliz
 
 ### Base de datos
 - PostgreSQL
+- Mongo DB
 
 ## 📁 Estructura del proyecto
 
